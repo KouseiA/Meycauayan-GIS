@@ -36,9 +36,10 @@ Options -Indexes
 </IfModule>
 
 # ---------------------------------------------------------------
-# 4. Block access to database/ and tools/ directories
+# 4. Block access to database/ (except seed.php) and tools/
 # ---------------------------------------------------------------
 <IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} !^/database/seed\.php$
     RewriteRule ^database/ - [F,L]
     RewriteRule ^tools/ - [F,L]
 </IfModule>
